@@ -264,10 +264,19 @@ default-features = false
 version = "0.31"
 features = [
     "fs",
-    "net",
-    "socket",
     "time",
     "uio",
     "user",
+]
+default-features = false
+
+# nix's socket/net code references libc constants that only exist on macOS
+# (SYSPROTO_CONTROL, UTUN_OPT_IFNAME), so it does not compile for iOS.
+# gotatun only uses nix::sys::socket on Linux.
+[target.'cfg(target_os = "linux")'.dependencies.nix]
+version = "0.31"
+features = [
+    "net",
+    "socket",
 ]
 default-features = false
